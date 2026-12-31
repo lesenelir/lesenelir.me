@@ -10,10 +10,14 @@ import (
 
 type Paster struct{}
 
+// Replaced in tests.
 var (
-	readClipboard  = mygo.Clipboard.Read
-	writeClipboard = mygo.Clipboard.Write
-	injectControl  = pressControl
+	readClipboard     = mygo.Clipboard.Read
+	readClipboardText = mygo.Clipboard.ReadText
+	writeClipboard    = mygo.Clipboard.Write
+	clearClipboard    = mygo.Clipboard.Clear
+	injectControl     = pressControl
+	afterPaste        = func(restore func()) { time.AfterFunc(500*time.Millisecond, restore) }
 )
 
 func (Paster) Paste(text string) error {
@@ -33,15 +37,15 @@ func (Paster) Paste(text string) error {
 	if err := injectControl('V'); err != nil {
 		return err
 	}
-	time.AfterFunc(500*time.Millisecond, func() {
+	afterPaste(func() {
 		// ReadText gives LF line endings, whatever was written.
-		if mygo.Clipboard.ReadText() != strings.ReplaceAll(text, "\r\n", "\n") {
+		if readClipboardText() != strings.ReplaceAll(text, "\r\n", "\n") {
 			return
 		}
 		if keep {
-			_ = mygo.Clipboard.Write(saved)
+			_ = writeClipboard(saved)
 		} else {
-			mygo.Clipboard.Clear()
+			clearClipboard()
 		}
 	})
 	return nil
