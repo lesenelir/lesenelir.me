@@ -23,8 +23,8 @@
   ],
   "scripts": {
     "@lesenelir/create-ts-starter": "node dist/bin/index.js",
-    "build": "bunchee src/index.ts",
-    "dev": "bunchee src/index.ts -w",
+    "build": "bunchee",
+    "dev": "bunchee -w",
     "prepublishOnly": "pnpm template && pnpm build",
     "release:patch": "npm version patch && npm publish",
     "smoke": "sh scripts/smoke.sh",
@@ -32,13 +32,13 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^26.6.4",
+    "@types/node": "^26.6.12",
     "@typescript/typescript6": "^6.0.2",
-    "bunchee": "^7.0.2",
-    "typescript": "^7.0.2"
+    "bunchee": "^7.2.1",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
-    "@clack/prompts": "^1.8.1"
+    "@clack/prompts": "^1.9.1"
   },
   "engines": {
     "node": ">=22.12"
