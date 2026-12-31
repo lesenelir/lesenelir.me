@@ -1,6 +1,7 @@
 package platform
 
 import (
+	"strings"
 	"time"
 
 	"github.com/egoist/mygo"
@@ -33,7 +34,8 @@ func (Paster) Paste(text string) error {
 		return err
 	}
 	time.AfterFunc(500*time.Millisecond, func() {
-		if mygo.Clipboard.ReadText() != text {
+		// ReadText gives LF line endings, whatever was written.
+		if mygo.Clipboard.ReadText() != strings.ReplaceAll(text, "\r\n", "\n") {
 			return
 		}
 		if keep {

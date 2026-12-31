@@ -47,7 +47,7 @@ with bunchee and tested with vitest.
 
 ## Development
 
-Node 24 or later and pnpm 12; Elir also needs Go 1.27.1 or later, and macOS.
+Node 24 or later and pnpm 12; Elir also needs Go 1.27.5 or later, and macOS.
 
 ```sh
 pnpm install

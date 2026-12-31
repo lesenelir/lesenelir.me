@@ -133,7 +133,7 @@ pnpm build:elir   # Elir.app and a disk image in apps/elir/build
 cd apps/elir && go test ./...
 ```
 
-Go 1.27.1 or later is required; with an older Go, `GOTOOLCHAIN=auto` (the default) downloads it.
+Go 1.27.5 or later is required; with an older Go, `GOTOOLCHAIN=auto` (the default) downloads it.
 
 Both scripts sign Elir with "Kit Local Signing", a self-signed identity that `scripts/signing-identity.sh` creates in the
 login keychain the first time. macOS keeps an app's permissions by its signature: signed ad hoc, as
@@ -162,7 +162,7 @@ pnpm release:elir 0.2.1             # the same, then tags elir-v0.2.1, pushes an
 ```
 
 `scripts/release.sh` sets the version in `mygo.json` and `package.json` (committing it when it changed), builds
-`Elir <version>.dmg` for Apple silicon and Intel, signed with the local identity, and attaches it to the release, whose
+`Elir-<version>.dmg` for Apple silicon and Intel, signed with the local identity, and attaches it to the release, whose
 notes are the changelog section and how to install. It also signs the update with the key above and uploads it, and
 then its manifest, to the `kit-updates` release, where installed copies find it (the update key and that release keep their names from when the app was Kit, as
 installed copies depend on them). Elir is self-signed, not notarized: on another Mac it opens after
