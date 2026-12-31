@@ -125,6 +125,33 @@ func TestWithAccent(t *testing.T) {
 	}
 }
 
+// The page shown is filled with the accent, and gray while another window
+// is in front, as MyGo's own controls are.
+func TestSidebarInactiveWindow(t *testing.T) {
+	a := testApp(t)
+	a.accent = "blue"
+	tt := ui.NewTester(a.view, settingsWidth, settingsHeight)
+	tt.SetLocale("en")
+	row, ok := tt.Find("General")
+	if !ok {
+		t.Fatalf("no General in %q", tt.Texts())
+	}
+	// The fill at the right end of the row, past its label.
+	fill := func() ui.Color {
+		img := tt.Image()
+		scale := float32(img.Bounds().Dx()) / settingsWidth
+		c := img.RGBAAt(int((sidebarWidth-16)*scale), int((row.Y+row.H/2)*scale))
+		return ui.Color{R: c.R, G: c.G, B: c.B, A: c.A}
+	}
+	if got := fill(); got != ui.Hex("#007aff") {
+		t.Fatalf("in front: %v, want the accent", got)
+	}
+	tt.SetWindowActive(false)
+	if got, want := fill(), ui.LightTheme().SurfacePressed; got != want {
+		t.Fatalf("behind another window: %v, want %v", got, want)
+	}
+}
+
 func TestAccentSelect(t *testing.T) {
 	a := testApp(t)
 	tt := ui.NewTester(a.view, settingsWidth, settingsHeight)

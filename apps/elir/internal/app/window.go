@@ -96,7 +96,8 @@ func (a *App) sidebar(c *ui.Context, m locales.Messages) {
 
 // navItem is a page in the sidebar: the one shown filled with the accent
 // color, as macOS's sidebars show it, and a faint accent behind the one
-// hovered.
+// hovered. In a window that is not in front the accent fades to gray, as
+// that of MyGo's own controls does.
 func (a *App) navItem(c *ui.Context, page string, icon *ui.SVG, label string) {
 	t := c.Theme()
 	hover := float32(0.08)
@@ -107,7 +108,12 @@ func (a *App) navItem(c *ui.Context, page string, icon *ui.SVG, label string) {
 	item := ui.ButtonBase(c.Key("nav-"+page)).Gap(t.Space(2)).Padding(t.Space(1.5), t.Space(2)).
 		Radius(t.Radius).AlignItems(ui.Center).Label(label).Selected(chosen)
 	iconColor, textColor := t.Accent, t.Text
+	if !c.WindowActive() {
+		iconColor = t.TextMuted
+	}
 	switch {
+	case chosen && !c.WindowActive():
+		item.Background(t.SurfacePressed)
 	case chosen:
 		item.Background(t.Accent)
 		iconColor, textColor = t.AccentText, t.AccentText

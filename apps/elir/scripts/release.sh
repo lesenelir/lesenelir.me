@@ -39,9 +39,9 @@ identity="${ELIR_SIGNING_IDENTITY:-Kit Local Signing}"
 update_key="${ELIR_UPDATE_KEY:-$HOME/Library/Application Support/mygo/update-keys/kit/mygo-update.key}"
 # Kept from when the app was Kit: the installed apps have this URL.
 feed_tag="kit-updates"
-dmg="build/darwin-universal/Elir $version.dmg"
-# GitHub turns the spaces of an uploaded file's name into dots; the release
-# gets a copy named without them.
+# MyGo names the image after the app's slug; the release gives it the app's
+# name, as its notes and the README do.
+dmg="build/darwin-universal/elir-$version.dmg"
 asset="build/darwin-universal/Elir-$version.dmg"
 
 step "Checking"
@@ -98,7 +98,8 @@ update_files=(build/darwin-universal/*.tar.gz build/darwin-universal/*.delta)
 shopt -u nullglob
 ((${#update_files[@]})) || die "the build made no update archive"
 codesign --verify --deep --strict build/darwin-universal/Elir.app
-cp "$dmg" "$asset"
+# Not cp: the names differ only in case, which most Macs' disks ignore.
+mv "$dmg" "$asset"
 
 body="$notes
 
