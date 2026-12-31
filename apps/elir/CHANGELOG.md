@@ -2,6 +2,13 @@
 
 Elir's versions, newest first; up to 0.2.0 the app was called Kit. `scripts/release.sh` takes the section of the version it releases as the release notes.
 
+## 0.5.1
+
+- Elir is built with a newer version of MyGo, the framework of its windows. macOS no longer runs an "AutoFill" helper
+  process beside Elir, which used CPU and could make scrolling stall, and animations no longer pile up graphics memory.
+- A check for updates that the network cuts off no longer keeps later checks from running.
+- While another window is in front, the settings window's sidebar and controls turn gray, as those of macOS's own apps.
+
 ## 0.5.0
 
 - Dictation writes for the app in front. In a terminal or an AI app, such as Claude Code, Codex or ChatGPT, file names,
